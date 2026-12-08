@@ -1,5 +1,5 @@
 {
-  "source": "home-assistant/frontend tag 20261125.4 (Home Assistant 2026.12.0): src/resources/theme/color/color.globals.ts, color/semantic.globals.ts and semantic.globals.ts",
+  "source": "home-assistant/frontend tag 20261125.4: src/resources/theme/color/color.globals.ts, color/semantic.globals.ts and semantic.globals.ts",
   "purpose": "Each variable that a dark block sets, with its light-block value. In dark mode the frontend applies the dark blocks before a theme's own variables, so an always-light theme sets each one.",
   "variables": {
     "bar-box-shadow": "0 2px 12px var(--shadow-color)",

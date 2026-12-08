@@ -16,6 +16,24 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_theme as bt  # noqa: E402
+import extract_light_defaults as eld  # noqa: E402
+
+SAMPLE_TS = """
+export const lightStyles = css`
+  html {
+    --a-color: #ffffff;
+    /* a comment */
+    --b-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08),
+      0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  }
+`;
+export const darkStyles = css`
+  html {
+    --a-color: #000000;
+    --only-dark: red;
+  }
+`;
+"""
 
 FAILS: list[str] = []
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -93,6 +111,20 @@ def run() -> None:
     case("mix at 0 gives the first color", bt.mix("#102030", "#FFFFFF", 0) == "#102030")
     case("mix at 1 gives the second color", bt.mix("#102030", "#FFFFFF", 1) == "#FFFFFF")
     case("rgb_text gives r, g, b", bt.rgb_text("#5F7651") == "95, 118, 81")
+
+    print("the light defaults extractor")
+    light = eld.block(SAMPLE_TS, "lightStyles")
+    case("block reads a one-line declaration", light.get("a-color") == "#ffffff", str(light))
+    case("block joins a declaration over two lines",
+         light.get("b-shadow") == "0 1px 2px 0 rgba(0, 0, 0, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.12)", str(light))
+    case("block skips a comment", len(light) == 2, str(light))
+    dark = eld.block(SAMPLE_TS, "darkStyles")
+    case("block reads the dark block apart", dark == {"a-color": "#000000", "only-dark": "red"}, str(dark))
+    try:
+        eld.block(SAMPLE_TS, "missingStyles")
+        case("block refuses a missing block name", False, "no error")
+    except ValueError:
+        case("block refuses a missing block name", True)
 
     print("the checks find a bad theme")
     case("schema: a number value fails", bool(schema_errors({"T": {"primary-color": 5}})))
