@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuses a commit when the theme file differs from a fresh build or a test fails.
+# PYTHON names a Python with PyYAML. The default is python on the PATH.
+set -e
+PY="${PYTHON:-python}"
+"$PY" tools/build_theme.py --check
+"$PY" tools/test_build_theme.py
