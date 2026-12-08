@@ -1,6 +1,14 @@
+# ColColonCleaner Themes
+
+Home Assistant themes in one Marketplace repository. One generated file, `themes/ha-themes.yaml`, holds every theme, so one download installs all of them into `/config/themes/ha-themes/`.
+
+| Theme family | Themes |
+| --- | --- |
+| [Sage and Linen](#sage-and-linen) | `Sage and Linen`, `Sage and Linen Day` |
+
 # Sage and Linen
 
-A calm Home Assistant theme in plant colors: a linen page, cream cards, dusty sage and clay brown. Its dark mode, Evening Fern, uses a deep forest green.
+A calm theme in plant colors: a linen page, cream cards, dusty sage and clay brown. Its dark mode, Evening Fern, uses a deep forest green.
 
 The theme recolors the cards that ask for a color by name, such as `pink`, `cyan` or `deep-purple`, in both card families:
 
@@ -35,7 +43,7 @@ Each text color has a contrast of at least 4.5 to its background, by the WCAG 2 
 
 1. In Home Assistant, open **Settings** > **Marketplace**.
 2. Add this repository as a custom repository with the type **Theme**.
-3. Download **Sage and Linen**. The Marketplace places the file in `themes/sage-and-linen/` and reloads the themes.
+3. Download **ColColonCleaner Themes**. The Marketplace places the file in `themes/ha-themes/` and reloads the themes.
 4. Select the theme in a user profile, or as one dashboard view's theme.
 
 `configuration.yaml` must hold this line, which Home Assistant adds when it creates the file:
@@ -47,7 +55,7 @@ frontend:
 
 ## Change a color
 
-`themes/sage-and-linen.yaml` is generated. Change a color in the tables in `tools/build_theme.py`, then run:
+`tools/build_theme.py` writes `themes/ha-themes.yaml`. Change a color in the script's tables, then run:
 
 ```bash
 python tools/build_theme.py

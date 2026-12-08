@@ -1,4 +1,7 @@
-"""Build themes/sage-and-linen.yaml from the palette tables in this file.
+"""Build themes/ha-themes.yaml from the palette tables in this file.
+
+The repository holds one generated file, so that the Marketplace installs every theme into one
+folder, /config/themes/ha-themes/. Each theme family is a set of palette tables here.
 
     python tools/build_theme.py            write the theme file
     python tools/build_theme.py --check    exit 1 when the theme file differs from a fresh build
@@ -29,7 +32,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "themes" / "sage-and-linen.yaml"
+OUT = ROOT / "themes" / "ha-themes.yaml"
 LIGHT_DEFAULTS = pathlib.Path(__file__).resolve().parent / "frontend_light_defaults.json"
 
 # A dark block sets --map-filter, and no light block does. ha-map.ts sets its own value for its
