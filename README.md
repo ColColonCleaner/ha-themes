@@ -36,6 +36,9 @@ A dashboard view's theme follows the viewing user's dark setting. In dark mode, 
 | Accent | `#A06A45` | `#CFA27A` |
 | Text | `#3B382F` | `#ECE6D8` |
 | Second text | `#6F685B` | `#B4AD9C` |
+| Sliders | the primary color | `#D9A464`, honey clay |
+
+In Evening Fern, the sliders take a honey clay color, so the bar for a dimmable light glows warm against the green. Light mode keeps the frontend's default, the primary color.
 
 Each text color has a contrast of at least 4.5 to its background, by the WCAG 2 formula. The tests check each pair.
 

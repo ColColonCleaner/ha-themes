@@ -183,6 +183,14 @@ def run() -> None:
             ratio = contrast(values[fg], values[bg])
             case(f"{mode}: {fg} on {bg} is {ratio:.2f}, at least {need}", ratio >= need)
 
+    print("the slider color")
+    modes = data["Sage and Linen"]["modes"]
+    case("dark: slider-color is the honey clay #D9A464", modes["dark"].get("slider-color") == "#D9A464")
+    case("light: no slider-color, so the frontend's primary-color default stays", "slider-color" not in modes["light"])
+    case("Day: no slider-color in either mode", all("slider-color" not in v for v in day.values()))
+    ratio = contrast(modes["dark"]["slider-color"], modes["dark"]["card-background-color"])
+    case(f"dark: slider-color on card-background-color is {ratio:.2f}, at least 3.0", ratio >= 3.0)
+
     print("the color scales")
     shared = {k: v for k, v in data["Sage and Linen"].items() if k != "modes"}
     for name, base in bt.SCALES.items():

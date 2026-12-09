@@ -106,6 +106,10 @@ BASE = {
         "scrollbar-thumb-color": "#4A5043",
         "ha-card-border-color": "#373E32",
         "state-icon-color": "#A3B892",
+        # Honey clay for the sliders, so a dimmable light's bar glows warm against the green.
+        # The frontend's own default is var(--primary-color) (color.globals.ts), and
+        # slider-button-card inherits --slider-color from the page.
+        "slider-color": "#D9A464",
     },
 }
 

@@ -124,6 +124,7 @@ Sage and Linen:
       scrollbar-thumb-color: "#4A5043"
       ha-card-border-color: "#373E32"
       state-icon-color: "#A3B892"
+      slider-color: "#D9A464"
       dark-primary-color: "#4C5E40"
       darker-primary-color: "#384630"
       light-primary-color: "#E4E6DC"
